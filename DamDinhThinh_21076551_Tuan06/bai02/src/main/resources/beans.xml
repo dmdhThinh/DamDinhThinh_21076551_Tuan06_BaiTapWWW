@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- Bean Address sử dụng setter injection -->
+    <bean id="addressSetter" class="fit.iuh.models.Address">
+        <property name="city" value="Hanoi"/>
+        <property name="state" value="HN"/>
+        <property name="country" value="Vietnam"/>
+    </bean>
+
+    <!-- Bean Address sử dụng constructor injection -->
+    <bean id="addressConstructor" class="fit.iuh.models.Address">
+        <constructor-arg value="HCM"/>
+        <constructor-arg value="SG"/>
+        <constructor-arg value="Vietnam"/>
+    </bean>
+
+    <!-- Bean Employee sử dụng setter injection -->
+    <bean id="employeeSetter" class="fit.iuh.models.Employee">
+        <property name="id" value="1"/>
+        <property name="name" value="Nguyen Van A"/>
+        <property name="address" ref="addressSetter"/>
+    </bean>
+
+    <!-- Bean Employee sử dụng constructor injection -->
+    <bean id="employeeConstructor" class="fit.iuh.models.Employee">
+        <constructor-arg value="2"/>
+        <constructor-arg value="Tran Thi B"/>
+        <constructor-arg ref="addressConstructor"/>
+    </bean>
+
+</beans>
